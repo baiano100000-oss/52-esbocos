@@ -11,11 +11,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{font-family:Georgia,'Times New Roman',serif;background:#0f1a2e;color:#f4ecdd;line-height:1.55}
   .wrap{max-width:560px;margin:0 auto;padding:28px 22px 40px}
   .selo{display:inline-block;background:#e8862b;color:#fff;font:700 13px/1 Arial,sans-serif;letter-spacing:2px;padding:8px 14px;border-radius:30px;margin-bottom:18px}
   h1{font-family:'Oswald','Arial Narrow',Arial,sans-serif;font-weight:600;font-size:min(6.3vw,31px);line-height:1.25;color:#fff;margin-bottom:14px;letter-spacing:.2px}
   h1 .l{display:block;white-space:nowrap}
+  h1{overflow:hidden}
   h1 span{color:#f2b04c}
   .sub{text-wrap:balance;font-size:18px;color:#d9cdb8;margin-bottom:24px}
   .capa{display:block;width:78%;max-width:360px;margin:0 auto 26px;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.55)}
@@ -64,5 +66,14 @@
 
   <p class="rodape">© 2026 Pr. Sandro Santos</p>
 </div>
+<script>
+/* faz cada linha do titulo caber na largura, mesmo com letra aumentada no celular */
+function caber(){var h=document.querySelector('h1');if(!h)return;h.style.fontSize='';
+ var f=parseFloat(getComputedStyle(h).fontSize),ls=h.querySelectorAll('.l'),i=0;
+ function larga(){for(var k=0;k<ls.length;k++){if(ls[k].scrollWidth>h.clientWidth+1)return true}return false}
+ while(larga()&&i<60){f-=0.5;h.style.fontSize=f+'px';i++}}
+window.addEventListener('load',caber);window.addEventListener('resize',caber);
+if(document.fonts)document.fonts.ready.then(caber);
+</script>
 </body>
 </html>
